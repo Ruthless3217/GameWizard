@@ -1,0 +1,76 @@
+.konami-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, var(--hot-purple), var(--neon-magenta));
+    border: 5px solid var(--neon-yellow);
+    padding: 3rem;
+    z-index: 10000;
+    box-shadow: 0 0 50px var(--neon-magenta), 0 0 100px var(--hot-purple);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    opacity: 0;
+}
+
+.konami-notification.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.notification-content {
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.notification-content h2 {
+    font-size: clamp(1rem, 3vw, 2rem);
+    color: var(--neon-yellow);
+    text-shadow: 0 0 20px var(--neon-yellow);
+    margin-bottom: 1.5rem;
+    animation: glowPulse 1s ease-in-out infinite;
+}
+
+.notification-content p {
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    margin: 0.5rem 0;
+}
+
+.notification-small {
+    font-size: 0.7rem !important;
+    color: var(--neon-green) !important;
+    margin-top: 1rem !important;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px var(--neon-magenta), 0 0 60px var(--hot-purple);
+    }
+
+    50% {
+        box-shadow: 0 0 50px var(--neon-magenta), 0 0 100px var(--hot-purple), 0 0 150px var(--neon-yellow);
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 10px var(--neon-yellow);
+    }
+
+    50% {
+        text-shadow: 0 0 20px var(--neon-yellow), 0 0 40px var(--neon-yellow);
+    }
+}
+
+@media (max-width: 768px) {
+    .konami-notification {
+        padding: 2rem;
+        width: 90%;
+    }
+}

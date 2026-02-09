@@ -1,0 +1,92 @@
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-bracket {
+    color: var(--neon-cyan);
+    animation: bracketPulse 2s ease-in-out infinite;
+}
+
+@keyframes bracketPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.konami-badge {
+    background: linear-gradient(135deg, var(--neon-magenta), var(--hot-purple));
+    border: 3px solid var(--neon-yellow);
+    padding: 0.8rem 1.5rem;
+    animation: badgePulse 1s ease-in-out infinite, float 3s ease-in-out infinite;
+    box-shadow: 0 0 20px var(--neon-magenta), 0 0 40px var(--hot-purple);
+}
+
+.badge-text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: var(--neon-yellow);
+    text-align: center;
+    display: block;
+    line-height: 1.6;
+    text-shadow: 0 0 10px var(--neon-yellow);
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
+    font-size: 0.8rem;
+    padding: 0.7rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .konami-badge {
+        width: 100%;
+    }
+}

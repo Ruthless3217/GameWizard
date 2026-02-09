@@ -1,0 +1,155 @@
+.game-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.game-era {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem;
+    color: var(--neon-green);
+    background: var(--bg-darker);
+    padding: 0.3rem 0.6rem;
+    border: 2px solid var(--neon-green);
+    text-transform: uppercase;
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+.discount-badge {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: var(--neon-yellow);
+    background: var(--arcade-red);
+    padding: 0.4rem 0.7rem;
+    border: 2px solid var(--neon-yellow);
+    animation: badgeBounce 1s ease-in-out infinite;
+    box-shadow: 0 0 15px var(--arcade-red);
+}
+
+@keyframes badgeBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.game-card-image-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border: 3px solid var(--neon-cyan);
+    background: var(--bg-darker);
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--bg-darker), var(--bg-panel));
+}
+
+.placeholder-text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 5rem;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 30px var(--neon-cyan);
+    opacity: 0.5;
+}
+
+.game-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.game-card-description {
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    color: var(--neon-cyan);
+    line-height: 1.4;
+    min-height: 60px;
+}
+
+.game-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 2px solid var(--neon-cyan);
+}
+
+.price-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.original-price {
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    color: var(--neon-cyan);
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.insert-coin-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.7rem;
+    transition: all 0.3s ease;
+}
+
+.insert-coin-btn:hover {
+    transform: scale(1.1);
+    background: var(--coin-gold);
+    color: var(--bg-dark);
+}
+
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle,
+            rgba(255, 0, 255, 0.2) 0%,
+            transparent 70%);
+    animation: rotateGlow 3s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateGlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .game-card-image-container {
+        height: 200px;
+    }
+
+    .game-card-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .insert-coin-btn {
+        width: 100%;
+    }
+}

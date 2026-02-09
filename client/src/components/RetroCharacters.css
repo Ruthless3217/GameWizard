@@ -1,0 +1,264 @@
+.retro-characters {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* === PAC-MAN ANIMATION === */
+.pacman-container {
+    position: absolute;
+    top: 20%;
+    left: -50px;
+    animation: moveRight 20s linear infinite;
+}
+
+.pacman {
+    width: 30px;
+    height: 30px;
+    background: var(--neon-yellow);
+    border-radius: 50%;
+    position: relative;
+    animation: chomp 0.5s steps(2) infinite;
+    filter: drop-shadow(0 0 10px var(--neon-yellow));
+}
+
+.pacman::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 15px solid var(--bg-dark);
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    right: 0;
+    top: 0;
+}
+
+@keyframes chomp {
+    0% {
+        clip-path: polygon(100% 50%, 0 0, 0 100%);
+    }
+
+    50% {
+        clip-path: polygon(100% 50%, 0 20%, 0 80%);
+    }
+}
+
+/* === GHOSTS === */
+.ghost {
+    width: 28px;
+    height: 32px;
+    position: absolute;
+    top: 0;
+    border-radius: 50% 50% 0 0;
+    animation: float 1s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.ghost::before {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(45deg, transparent 25%, currentColor 25%, currentColor 50%, transparent 50%, transparent 75%, currentColor 75%);
+    background-size: 8px 8px;
+}
+
+.ghost::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 6px;
+    width: 6px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 10px 0 0 white;
+}
+
+.ghost-red {
+    background: var(--arcade-red);
+    color: var(--arcade-red);
+    left: 60px;
+}
+
+.ghost-pink {
+    background: var(--neon-pink);
+    color: var(--neon-pink);
+    left: 100px;
+    animation-delay: 0.2s;
+}
+
+.ghost-cyan {
+    background: var(--neon-cyan);
+    color: var(--neon-cyan);
+    left: 140px;
+    animation-delay: 0.4s;
+}
+
+@keyframes moveRight {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(100vw + 200px));
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* === SPACE INVADERS === */
+.space-invaders {
+    position: absolute;
+    top: 10%;
+    right: -100px;
+    animation: moveLeft 25s linear infinite;
+}
+
+.invader {
+    width: 32px;
+    height: 24px;
+    background: var(--neon-green);
+    position: relative;
+    display: inline-block;
+    margin: 0 10px;
+    clip-path: polygon(20% 0%, 80% 0%,
+            100% 30%, 100% 50%,
+            80% 50%, 80% 80%,
+            60% 80%, 60% 100%,
+            40% 100%, 40% 80%,
+            20% 80%, 20% 50%,
+            0% 50%, 0% 30%);
+    animation: invaderBob 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px var(--neon-green));
+}
+
+.invader:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.invader:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes moveLeft {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-100vw - 200px));
+    }
+}
+
+@keyframes invaderBob {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* === FLOATING COINS === */
+.floating-coins {
+    position: absolute;
+    bottom: 20%;
+    left: 10%;
+    width: 80%;
+}
+
+.coin {
+    width: 24px;
+    height: 24px;
+    background: var(--coin-gold);
+    border-radius: 50%;
+    position: absolute;
+    animation: coinSpin 3s linear infinite, coinFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px var(--coin-gold));
+}
+
+.coin::before {
+    content: '★';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    color: var(--bg-dark);
+}
+
+.coin:nth-child(1) {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.coin:nth-child(2) {
+    left: 50%;
+    animation-delay: 1s;
+}
+
+.coin:nth-child(3) {
+    left: 80%;
+    animation-delay: 2s;
+}
+
+@keyframes coinSpin {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+@keyframes coinFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+/* Reduce animations on mobile */
+@media (max-width: 768px) {
+    .pacman-container {
+        animation-duration: 15s;
+    }
+
+    .space-invaders {
+        animation-duration: 20s;
+    }
+
+    .ghost,
+    .invader,
+    .coin {
+        transform: scale(0.8);
+    }
+}
